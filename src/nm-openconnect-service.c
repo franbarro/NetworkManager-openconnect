@@ -86,6 +86,7 @@ static const ValidProperty valid_properties[] = {
 	{ NM_OPENCONNECT_KEY_PRIVKEY,     G_TYPE_STRING, 0, 0 },
 	{ NM_OPENCONNECT_KEY_KEY_PASS,    G_TYPE_STRING, 0, 0 },
 	{ NM_OPENCONNECT_KEY_MTU,         G_TYPE_STRING, 0, 0 },
+	{ NM_OPENCONNECT_KEY_BASE_MTU,    G_TYPE_STRING, 0, 0 },
 	{ NM_OPENCONNECT_KEY_PEM_PASSPHRASE_FSID, G_TYPE_BOOLEAN, 0, 0 },
 	{ NM_OPENCONNECT_KEY_PREVENT_INVALID_CERT, G_TYPE_BOOLEAN, 0, 0 },
 	{ NM_OPENCONNECT_KEY_PROTOCOL,    G_TYPE_STRING, 0, 0 },
@@ -394,7 +395,7 @@ nm_openconnect_start_openconnect_binary (NMOpenconnectPlugin *plugin,
 	GSource *openconnect_watch;
 	gint stdin_fd;
 	char csd_user_arg[60];
-	const char *props_vpn_gw, *props_cookie, *props_cacert, *props_mtu, *props_gwcert, *props_proxy;
+	const char *props_vpn_gw, *props_cookie, *props_cacert, *props_mtu, *props_base_mtu, *props_gwcert, *props_proxy;
 	const char *props_csd_enable, *props_csd_wrapper;
 	const char *protocol;
 
@@ -440,6 +441,7 @@ nm_openconnect_start_openconnect_binary (NMOpenconnectPlugin *plugin,
 
 	props_cacert = nm_setting_vpn_get_data_item (s_vpn, NM_OPENCONNECT_KEY_CACERT);
 	props_mtu = nm_setting_vpn_get_data_item (s_vpn, NM_OPENCONNECT_KEY_MTU);
+	props_base_mtu = nm_setting_vpn_get_data_item (s_vpn, NM_OPENCONNECT_KEY_BASE_MTU);
 
 	props_proxy = nm_setting_vpn_get_data_item (s_vpn, NM_OPENCONNECT_KEY_PROXY);
 
@@ -468,6 +470,11 @@ nm_openconnect_start_openconnect_binary (NMOpenconnectPlugin *plugin,
 	if (props_mtu && strlen(props_mtu)) {
 		g_ptr_array_add (openconnect_argv, (gpointer) "--mtu");
 		g_ptr_array_add (openconnect_argv, (gpointer) props_mtu);
+	}
+
+	if (props_base_mtu && strlen(props_base_mtu)) {
+		g_ptr_array_add (openconnect_argv, (gpointer) "--base-mtu");
+		g_ptr_array_add (openconnect_argv, (gpointer) props_base_mtu);
 	}
 
 	if (props_proxy && strlen(props_proxy)) {
