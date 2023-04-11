@@ -435,7 +435,7 @@ nm_openconnect_start_openconnect_binary (NMOpenconnectPlugin *plugin,
 	gint stdin_fd;
 	char csd_user_arg[60];
 	const char *props_vpn_gw, *props_cookie, *props_cacert, *props_mtu, *props_gwcert, *props_proxy;
-	const char *props_csd_enable, *props_csd_wrapper, *props_resolve;
+	const char *props_csd_enable, *props_csd_wrapper, *props_resolve, *props_allow_insecure_crypto;
 	const char *props_disable_udp;
 	const char *protocol;
 	const char *props_tun_name;
@@ -485,6 +485,8 @@ nm_openconnect_start_openconnect_binary (NMOpenconnectPlugin *plugin,
 	props_mtu = nm_setting_vpn_get_data_item (s_vpn, NM_OPENCONNECT_KEY_MTU);
 
 	props_proxy = nm_setting_vpn_get_data_item (s_vpn, NM_OPENCONNECT_KEY_PROXY);
+
+	props_allow_insecure_crypto = nm_setting_vpn_get_data_item (s_vpn, NM_OPENCONNECT_KEY_ALLOW_INSECURE_CRYPTO);
 
 	openconnect_argv = g_ptr_array_new ();
 	g_ptr_array_add (openconnect_argv, (gpointer) (*openconnect_binary));
@@ -540,6 +542,10 @@ nm_openconnect_start_openconnect_binary (NMOpenconnectPlugin *plugin,
 		/* May be renamed to --no-udp in the future, but with --no-dtls kept for backwards-
 		 * compatibility (see https://gitlab.com/openconnect/openconnect/-/merge_requests/151) */
 		g_ptr_array_add (openconnect_argv, (gpointer) "--no-dtls");
+	}
+
+	if (props_allow_insecure_crypto && !strcmp (props_allow_insecure_crypto, "yes")) {
+		g_ptr_array_add (openconnect_argv, (gpointer) "--allow-insecure-crypto");
 	}
 
 	props_csd_enable = nm_setting_vpn_get_data_item (s_vpn, NM_OPENCONNECT_KEY_CSD_ENABLE);

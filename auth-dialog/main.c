@@ -1201,6 +1201,7 @@ static int get_config (auth_ui_data *ui_data,
 	char *token_mode;
 	char *token_secret;
 	char *protocol;
+	char *allow_insecure_crypto;
 
 	hostname = g_hash_table_lookup (options, NM_OPENCONNECT_KEY_GATEWAY);
 	if (!hostname) {
@@ -1291,6 +1292,8 @@ static int get_config (auth_ui_data *ui_data,
 						   NM_OPENCONNECT_KEY_PEM_PASSPHRASE_FSID);
 	if (pem_passphrase_fsid && cert && !strcmp(pem_passphrase_fsid, "yes"))
 		openconnect_passphrase_from_fsid(vpninfo);
+
+	allow_insecure_crypto = g_hash_table_lookup(ui_data->options, NM_OPENCONNECT_KEY_ALLOW_INSECURE_CRYPTO);
 
 	token_mode = g_hash_table_lookup (options, NM_OPENCONNECT_KEY_TOKEN_MODE);
 	token_secret = g_hash_table_lookup (secrets, NM_OPENCONNECT_KEY_TOKEN_SECRET);

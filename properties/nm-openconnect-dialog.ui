@@ -392,6 +392,20 @@
       </packing>
     </child>
     <child>
+      <object class="GtkCheckButton" id="allow_insecure_crypto_button">
+        <property name="label" translatable="yes">Allow older insecure crypto</property>
+        <property name="visible">True</property>
+        <property name="can-focus">True</property>
+        <property name="receives-default">False</property>
+        <property name="draw-indicator">True</property>
+      </object>
+      <packing>
+        <property name="left-attach">0</property>
+        <property name="top-attach">11</property>
+        <property name="width">2</property>
+      </packing>
+    </child>
+    <child>
       <object class="GtkLabel" id="token_label">
         <property name="visible">False</property>
         <property name="label" translatable="yes">Software Token Authentication</property>
