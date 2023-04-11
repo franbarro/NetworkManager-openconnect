@@ -41,6 +41,7 @@
 #include <pwd.h>
 #include <grp.h>
 #include <locale.h>
+#include <openconnect.h>
 
 #include "nm-utils/nm-shared-utils.h"
 #include "nm-utils/nm-vpn-plugin-macros.h"
@@ -543,10 +544,11 @@ nm_openconnect_start_openconnect_binary (NMOpenconnectPlugin *plugin,
 		 * compatibility (see https://gitlab.com/openconnect/openconnect/-/merge_requests/151) */
 		g_ptr_array_add (openconnect_argv, (gpointer) "--no-dtls");
 	}
-
+#if OPENCONNECT_CHECK_VER(5,7)
 	if (props_allow_insecure_crypto && !strcmp (props_allow_insecure_crypto, "yes")) {
 		g_ptr_array_add (openconnect_argv, (gpointer) "--allow-insecure-crypto");
 	}
+#endif
 
 	props_csd_enable = nm_setting_vpn_get_data_item (s_vpn, NM_OPENCONNECT_KEY_CSD_ENABLE);
 	props_csd_wrapper = nm_setting_vpn_get_data_item (s_vpn, NM_OPENCONNECT_KEY_CSD_WRAPPER);
