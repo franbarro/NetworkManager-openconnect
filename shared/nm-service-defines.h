@@ -52,5 +52,6 @@
 #define NM_OPENCONNECT_KEY_TOKEN_MODE "stoken_source"
 #define NM_OPENCONNECT_KEY_TOKEN_SECRET "stoken_string"
 #define NM_OPENCONNECT_KEY_REPORTED_OS "reported_os"
+#define NM_OPENCONNECT_KEY_ALLOW_INSECURE_CRYPTO "allow_insecure_crypto"
 
 #endif /* __NM_SERVICE_DEFINES_H__ */
