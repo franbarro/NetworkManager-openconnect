@@ -267,6 +267,18 @@ You should only select this option if your connection is unreliable or non-funct
       </object>
     </child>
     <child>
+      <object class="GtkCheckButton" id="dont_use_proxy_auth">
+        <property name="focusable">1</property>
+        <property name="label" translatable="1">Don&apos;t use system proxy settings during authentication</property>
+        <property name="use_underline">1</property>
+        <layout>
+          <property name="column">0</property>
+          <property name="row">14</property>
+          <property name="column-span">2</property>
+        </layout>
+      </object>
+    </child>
+    <child>
       <object class="GtkLabel" id="token_label">
         <property name="visible">0</property>
         <property name="label" translatable="1">Software Token Authentication</property>
@@ -278,7 +290,7 @@ You should only select this option if your connection is unreliable or non-funct
         <property name="margin_bottom">6</property>
         <layout>
           <property name="column">0</property>
-          <property name="row">14</property>
+          <property name="row">15</property>
           <property name="column-span">2</property>
         </layout>
       </object>
@@ -292,7 +304,7 @@ You should only select this option if your connection is unreliable or non-funct
         <property name="mnemonic_widget">token_mode</property>
         <layout>
           <property name="column">0</property>
-          <property name="row">15</property>
+          <property name="row">16</property>
         </layout>
       </object>
     </child>
@@ -310,7 +322,7 @@ You should only select this option if your connection is unreliable or non-funct
         </child>
         <layout>
           <property name="column">1</property>
-          <property name="row">15</property>
+          <property name="row">16</property>
         </layout>
       </object>
     </child>
@@ -324,7 +336,7 @@ You should only select this option if your connection is unreliable or non-funct
         <property name="sensitive">0</property>
         <layout>
           <property name="column">0</property>
-          <property name="row">16</property>
+          <property name="row">17</property>
         </layout>
       </object>
     </child>
