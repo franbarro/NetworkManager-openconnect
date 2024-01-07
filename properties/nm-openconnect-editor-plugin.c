@@ -285,6 +285,11 @@ import (NMVpnEditorPlugin *iface, const char *path, GError **error)
 	if (bval)
 		nm_setting_vpn_add_data_item (s_vpn, NM_OPENCONNECT_KEY_DISABLE_UDP, "yes");
 
+	/* Disable XMLPOST
+	bval = g_key_file_get_boolean (keyfile, "openconnect", "DisableXMLPOST", NULL);
+	if (bval)
+		nm_setting_vpn_add_data_item (s_vpn, NM_OPENCONNECT_KEY_DISABLE_XMLPOST, "yes");
+
 	/* Soft token mode */
 	buf = g_key_file_get_string (keyfile, "openconnect", "StokenSource", NULL);
 	if (buf)
@@ -322,6 +327,7 @@ export (NMVpnEditorPlugin *iface,
 	gboolean pem_passphrase_fsid = FALSE;
 	gboolean prevent_invalid_cert = FALSE;
 	gboolean disable_udp = FALSE;
+	gboolean disable_xmlpost = FALSE;
 	const char *token_mode = NULL;
 	const char *token_secret = NULL;
 	gboolean success = FALSE;
@@ -407,6 +413,10 @@ export (NMVpnEditorPlugin *iface,
 	if (value && !strcmp (value, "yes"))
 		disable_udp = TRUE;
 
+	value = nm_setting_vpn_get_data_item (s_vpn, NM_OPENCONNECT_KEY_DISABLE_XMLPOST);
+	if (value && !strcmp (value, "yes"))
+		disable_xmlpost = TRUE;
+
 	value = nm_setting_vpn_get_data_item (s_vpn, NM_OPENCONNECT_KEY_TOKEN_MODE);
 	if (value && strlen (value))
 		token_mode = value;
@@ -438,6 +448,7 @@ export (NMVpnEditorPlugin *iface,
 		 "FSID=%s\n"
 		 "PreventInvalidCert=%s\n"
 		 "DisableUDP=%s\n"
+		 "DisableXMLPOST=%s\n"
 		 "StokenSource=%s\n"
 		 "StokenString=%s\n",
 		 /* Description */           nm_setting_connection_get_id (s_con),
@@ -456,6 +467,7 @@ export (NMVpnEditorPlugin *iface,
 		 /* FSID */                  pem_passphrase_fsid ? "1" : "0",
 		 /* Prevent invalid cert */  prevent_invalid_cert ? "1" : "0",
 		 /* Disable UDP */           disable_udp ? "1" : "0",
+		 /* Disable XMLPOST */       disable_xmlpost ? "1" : "0",
 		 /* Soft token mode */       token_mode ? token_mode : "",
 		 /* Soft token secret */     token_secret ? token_secret : "");
 
