@@ -1221,6 +1221,7 @@ static int get_config (auth_ui_data *ui_data,
 {
 	struct openconnect_info *vpninfo = ui_data->vpninfo;
 	char *proxy;
+	char *version_string;
 	char *xmlconfig;
 	char *hostname;
 	char *csd;
@@ -1307,6 +1308,10 @@ static int get_config (auth_ui_data *ui_data,
 	proxy = g_hash_table_lookup (options, NM_OPENCONNECT_KEY_PROXY);
 	if (proxy && proxy[0] && openconnect_set_http_proxy(vpninfo, OC3DUP (proxy)))
 		return -EINVAL;
+
+	version_string = g_hash_table_lookup (options, NM_OPENCONNECT_KEY_VERSION_STRING);
+	if (version_string && version_string[0])
+		openconnect_set_version_string(vpninfo, version_string);
 
 #if OPENCONNECT_CHECK_VER(5,8)
 	mcacert = g_hash_table_lookup (options, NM_OPENCONNECT_KEY_MCACERT);
