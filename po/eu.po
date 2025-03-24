@@ -124,8 +124,8 @@ msgid "_Gateway"
 msgstr "_Atebidea"
 
 #: ../properties/nm-openconnect-dialog.ui.h:4
-msgid "_User Agent:"
-msgstr "_Erabiltzaile-agentea:"
+msgid "_User Agent"
+msgstr "_Erabiltzaile-agentea"
 
 #: ../properties/nm-openconnect-dialog.ui.h:5
 msgid "_Proxy"

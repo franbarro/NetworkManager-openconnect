@@ -133,7 +133,7 @@ msgstr "_Brána:"
 #: ../properties/nm-openconnect-dialog.ui.h:4
 #, fuzzy
 #| msgid "_User Certificate:"
-msgid "_User Agent:"
+msgid "_User Agent"
 msgstr "Certifikát _uživatele:"
 
 #: ../properties/nm-openconnect-dialog.ui.h:5
