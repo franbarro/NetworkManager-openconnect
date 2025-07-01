@@ -991,7 +991,7 @@ static gboolean user_validate_cert(cert_data *data)
 	gtk_container_set_border_width(GTK_CONTAINER(vbox), 8);
 	gtk_widget_show(vbox);
 
-	warning_label_text = g_strconcat(_("<b>The certificate may be invalid or untrusted!</b>\n"),
+	warning_label_text = g_strconcat(_("<b>The server certificate may be invalid or untrusted!</b>\n"),
 									 _("<b>Reason: "), data->reason, ".</b>",
 									 NULL);
 	warning_label = gtk_label_new(NULL);

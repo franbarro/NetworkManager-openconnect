@@ -57,7 +57,7 @@ msgid "Connect to VPN"
 msgstr "连接到 VPN"
 
 #: ../auth-dialog/main.c:994
-msgid "<b>The certificate may be invalid or untrusted!</b>\n"
+msgid "<b>The server certificate may be invalid or untrusted!</b>\n"
 msgstr "<b>证书可能无效或未受信任！</b>\n"
 
 #: ../auth-dialog/main.c:995

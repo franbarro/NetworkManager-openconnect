@@ -63,7 +63,7 @@ msgid "Connect to VPN"
 msgstr "Повежите се на ВПН"
 
 #: ../auth-dialog/main.c:960
-msgid "<b>The certificate may be invalid or untrusted!</b>\n"
+msgid "<b>The server certificate may be invalid or untrusted!</b>\n"
 msgstr "<b>Уверење је неисправно или од неповерења!</b>\n"
 
 #: ../auth-dialog/main.c:961

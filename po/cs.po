@@ -59,7 +59,7 @@ msgid "Connect to VPN"
 msgstr "Připojit k VPN"
 
 #: ../auth-dialog/main.c:959
-msgid "<b>The certificate may be invalid or untrusted!</b>\n"
+msgid "<b>The server certificate may be invalid or untrusted!</b>\n"
 msgstr "<b>Certifikát je buď nedůvěryhodný nebo neplatný</b>\n"
 
 #: ../auth-dialog/main.c:960
