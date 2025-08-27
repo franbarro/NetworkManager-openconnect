@@ -20,12 +20,20 @@
     <keyword>SSLVPN</keyword>
     <keyword>AnyConnect</keyword>
     <keyword>Juniper</keyword>
+    <keyword>Pulse</keyword>
+    <keyword>Ivanti</keyword>
+    <keyword>GlobalProtect</keyword>
+    <keyword>F5</keyword>
+    <keyword>Big-IP</keyword>
+    <keyword>Fortinet</keyword>
+    <keyword>Array</keyword>
+    <keyword>ocserv</keyword>
     <keyword>openconnect</keyword>
   </keywords>
 
   <description>
     <_p>Support for configuring SSL VPN virtual private network connections using OpenConnect.</_p>
-    <_p>Compatible with Cisco AnyConnect, Juniper and ocserv based networks.</_p>
+    <_p>Compatible with Cisco AnyConnect, Juniper Network Connect, Pulse Connect Secure, Palo Alto Networks GlobalProtect, F5 Big-IP, Fortinet, Array Networks and ocserv based networks.</_p>
   </description>
 
   <screenshots>

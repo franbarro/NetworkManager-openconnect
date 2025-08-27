@@ -53,12 +53,15 @@
 # include "nm-utils/nm-vpn-plugin-utils.h"
 #endif
 
-#if OPENCONNECT_CHECK_VER(5,5)
+#if OPENCONNECT_CHECK_VER(8,20)
 # define OPENCONNECT_PLUGIN_NAME    _("Multi-protocol VPN client (openconnect)")
-# define OPENCONNECT_PLUGIN_DESC    _("Compatible with Cisco AnyConnect, Juniper Network Connect and Junos Pulse, and PAN GlobalProtect SSL VPNs.")
+# define OPENCONNECT_PLUGIN_DESC    _("Compatible with Cisco AnyConnect, Juniper Network Connect, Pulse Connect Secure, Palo Alto Networks GlobalProtect, F5 Big-IP, Fortinet and Array Networks SSL VPNs.")
+#elif OPENCONNECT_CHECK_VER(5,5)
+# define OPENCONNECT_PLUGIN_NAME    _("Multi-protocol VPN client (openconnect)")
+# define OPENCONNECT_PLUGIN_DESC    _("Compatible with Cisco AnyConnect, Juniper Network Connect, Pulse Connect Secure, and Palo Alto Networks GlobalProtect SSL VPNs.")
 #elif OPENCONNECT_CHECK_VER(5,2)
 # define OPENCONNECT_PLUGIN_NAME    _("Multi-protocol VPN client (openconnect)")
-# define OPENCONNECT_PLUGIN_DESC    _("Compatible with Cisco AnyConnect and Juniper Network Connect and Junos Pulse SSL VPNs.")
+# define OPENCONNECT_PLUGIN_DESC    _("Compatible with Cisco AnyConnect, Juniper Network Connect, and Pulse Connect Secure SSL VPNs.")
 #else
 # define OPENCONNECT_PLUGIN_NAME    _("Cisco AnyConnect Compatible VPN (openconnect)")
 # define OPENCONNECT_PLUGIN_DESC    _("Compatible with Cisco AnyConnect SSL VPN.")
