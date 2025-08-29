@@ -234,6 +234,11 @@ import (NMVpnEditorPlugin *iface, const char *path, GError **error)
 	if (buf)
 		nm_setting_vpn_add_data_item (s_vpn, NM_OPENCONNECT_KEY_USERAGENT, buf);
 
+	/* VersionString */
+	buf = g_key_file_get_string (keyfile, "openconnect", "VersionString", NULL);
+	if (buf)
+		nm_setting_vpn_add_data_item (s_vpn, NM_OPENCONNECT_KEY_VERSION_STRING, buf);
+
 	/* Cisco Secure Desktop */
 	bval = g_key_file_get_boolean (keyfile, "openconnect", "CSDEnable", NULL);
 	if (bval)
@@ -312,6 +317,7 @@ export (NMVpnEditorPlugin *iface,
 	const char *protocol = NULL;
 	const char *proxy = NULL;
 	const char *useragent = NULL;
+	const char *version_string = NULL;
 	gboolean csd_enable = FALSE;
 	const char *csd_wrapper = NULL;
 	const char *reported_os = NULL;
@@ -366,6 +372,10 @@ export (NMVpnEditorPlugin *iface,
 	value = nm_setting_vpn_get_data_item(s_vpn, NM_OPENCONNECT_KEY_USERAGENT);
 	if (value && strlen(value))
 		useragent = value;
+
+	value = nm_setting_vpn_get_data_item(s_vpn, NM_OPENCONNECT_KEY_VERSION_STRING);
+	if (value && strlen(value))
+		version_string = value;
 
 	value = nm_setting_vpn_get_data_item (s_vpn, NM_OPENCONNECT_KEY_CSD_ENABLE);
 	if (value && !strcmp (value, "yes"))
