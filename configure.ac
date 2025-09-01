@@ -113,19 +113,21 @@ GLIB_CFLAGS="$GLIB_CFLAGS -DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_34"
 PKG_CHECK_MODULES(GMODULE, gmodule-2.0)
 PKG_CHECK_MODULES(LIBXML, libxml-2.0)
 
-if test x"$with_gnome" != xno || test x"$with_gtk4" != xno; then
+if test x"$with_gnome" != xno && test x"$with_gtk4" != xno; then
 	PKG_CHECK_MODULES(LIBSECRET, libsecret-1 >= 0.18)
+	PKG_CHECK_MODULES(GCR, gcr-4 >= 4.0)
+	GCR_CFLAGS="$GCR_CFLAGS -DGCR_API_SUBJECT_TO_CHANGE"
+
+fi
+
+if test x"$with_gtk4" != xno; then
+	PKG_CHECK_MODULES(GTK4, gtk4 >= 4.0)
+	GTK4_CFLAGS="$GTK4_CFLAGS -DGDK_VERSION_MIN_REQUIRED=GDK_VERSION_4_0"
+	GTK4_CFLAGS="$GTK4_CFLAGS -DGDK_VERSION_MAX_ALLOWED=GDK_VERSION_4_0"
+	PKG_CHECK_MODULES(LIBNMA_GTK4, libnma-gtk4 >= 1.8.33)
 fi
 
 if test x"$with_gnome" != xno; then
-	PKG_CHECK_MODULES(GTK, gtk+-3.0 >= 3.12)
-	GTK_CFLAGS="$GTK_CFLAGS -DGDK_VERSION_MIN_REQUIRED=GDK_VERSION_3_12"
-	GTK_CFLAGS="$GTK_CFLAGS -DGDK_VERSION_MAX_ALLOWED=GDK_VERSION_3_12"
-	PKG_CHECK_MODULES(LIBNMA, libnma >= 1.2.0)
-
-	PKG_CHECK_MODULES(GCR, gcr-3 >= 3.4)
-	GCR_CFLAGS="$GCR_CFLAGS -DGCR_API_SUBJECT_TO_CHANGE"
-
 	if test x"$with_libnm_glib" != xno; then
 		PKG_CHECK_MODULES(LIBNM_GLIB,
 			NetworkManager >= 1.2.0
@@ -136,13 +138,6 @@ if test x"$with_gnome" != xno; then
 		LIBNM_GLIB_CFLAGS="$LIBNM_GLIB_CFLAGS -DNM_VERSION_MIN_REQUIRED=NM_VERSION_1_2"
 		LIBNM_GLIB_CFLAGS="$LIBNM_GLIB_CFLAGS -DNM_VERSION_MAX_ALLOWED=NM_VERSION_1_4"
 	fi
-fi
-
-if test x"$with_gtk4" != xno; then
-	PKG_CHECK_MODULES(GTK4, gtk4 >= 4.0)
-	GTK4_CFLAGS="$GTK4_CFLAGS -DGDK_VERSION_MIN_REQUIRED=GDK_VERSION_4_0"
-	GTK4_CFLAGS="$GTK4_CFLAGS -DGDK_VERSION_MAX_ALLOWED=GDK_VERSION_4_0"
-	PKG_CHECK_MODULES(LIBNMA_GTK4, libnma-gtk4 >= 1.8.33)
 fi
 
 PKG_CHECK_MODULES(LIBNM, libnm >= 1.2.0)
@@ -157,14 +152,17 @@ else
 		if test x"$with_gnome" == xno; then
 			AC_MSG_ERROR(Building --with-authdlg requires --with-gnome)
 		fi
+		if test x"$with_gtk4" == xno; then
+			AC_MSG_ERROR(Building --with-authdlg requires --with-gtk4)
+		fi
 		with_authdlg=yes
 	fi
 fi
+
+PKG_CHECK_MODULES(OPENCONNECT, openconnect >= 3.02)
 if test x"$with_authdlg" != xno; then
-	PKG_CHECK_MODULES(OPENCONNECT, openconnect >= 3.02)
-	PKG_CHECK_MODULES(WEBKIT, webkit2gtk-4.1, [wekbit=4.1],
-				  [PKG_CHECK_MODULES(WEBKIT, webkit2gtk-4.0,
-				  [webkit=4.0], AC_MSG_ERROR(Neither webkit2gtk-4.0 nor wekit2gtk-4.1 found))])
+	PKG_CHECK_MODULES(WEBKIT, webkitgtk-6.0, [wekbit=6.0],
+				  AC_MSG_ERROR(webkitgtk-6.0 not found))
 fi
 AM_CONDITIONAL(WITH_AUTHDLG, test x"$with_authdlg" != xno)
 

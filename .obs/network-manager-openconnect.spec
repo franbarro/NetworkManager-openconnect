@@ -19,7 +19,6 @@ Source:    https://download.gnome.org/sources/NetworkManager-openconnect/1.2/net
 
 BuildRequires: make
 BuildRequires: gcc
-BuildRequires: pkgconfig(gtk+-3.0) >= %{gtk3_version}
 BuildRequires: pkgconfig(libnm) >= %{nm_version}
 BuildRequires: pkgconfig(libnma) >= %{nm_version}
 BuildRequires: pkgconfig(libsecret-1)
@@ -27,11 +26,11 @@ BuildRequires: pkgconfig(glib-2.0)
 BuildRequires: intltool gettext libtool
 BuildRequires: pkgconfig(libxml-2.0)
 BuildRequires: pkgconfig(openconnect) >= %{openconnect_version}
-BuildRequires: pkgconfig(gcr-3) >= 3.4
-BuildRequires: pkgconfig(webkit2gtk-4.0)
 %if %with gtk4
+BuildRequires: pkgconfig(gcr-4) >= 4.0
 BuildRequires: pkgconfig(gtk4) >= 4.0
 BuildRequires: pkgconfig(libnma-gtk4) >= 1.8.33
+BuildRequires: pkgconfig(webkitgtk-6.0)
 %endif
 
 Requires: NetworkManager   >= %{nm_version}

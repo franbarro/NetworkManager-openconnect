@@ -63,13 +63,14 @@ src_nm_openconnect_service_openconnect_helper_LDADD = \
 plugindir = $(libdir)/NetworkManager
 plugin_LTLIBRARIES += properties/libnm-vpn-plugin-openconnect.la
 if WITH_GNOME
+if WITH_GTK4
+plugin_LTLIBRARIES += properties/libnm-gtk4-vpn-plugin-openconnect-editor.la
+else
 plugin_LTLIBRARIES += properties/libnm-vpn-plugin-openconnect-editor.la
+endif
 if WITH_LIBNM_GLIB
 plugin_LTLIBRARIES += properties/libnm-openconnect-properties.la
 endif
-endif
-if WITH_GTK4
-plugin_LTLIBRARIES += properties/libnm-gtk4-vpn-plugin-openconnect-editor.la
 endif
 
 properties/resources.h: properties/gresource.xml
@@ -240,7 +241,7 @@ auth_dialog_nm_openconnect_auth_dialog_CPPFLAGS = \
 	$(LIBNM_CFLAGS) \
 	$(GLIB_CFLAGS) \
 	$(WEBKIT_CFLAGS) \
-	$(GTK_CFLAGS) \
+	$(GTK4_CFLAGS) \
 	$(GCR_CFLAGS) \
 	$(OPENCONNECT_CFLAGS) \
 	$(LIBXML_CFLAGS) \
