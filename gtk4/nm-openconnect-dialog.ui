@@ -264,6 +264,11 @@ OpenConnect prefers to use a UDP-based tunnel whenever possible, for performance
 
 You should only select this option if your connection is unreliable or non-functional without it.</property>
         <property name="use_underline">1</property>
+        <layout>
+          <property name="column">0</property>
+          <property name="row">14</property>
+          <property name="column-span">2</property>
+        </layout>
       </object>
     </child>
     <child>
@@ -278,7 +283,7 @@ You should only select this option if your connection is unreliable or non-funct
         <property name="margin_bottom">6</property>
         <layout>
           <property name="column">0</property>
-          <property name="row">14</property>
+          <property name="row">15</property>
           <property name="column-span">2</property>
         </layout>
       </object>
@@ -292,7 +297,7 @@ You should only select this option if your connection is unreliable or non-funct
         <property name="mnemonic_widget">token_mode</property>
         <layout>
           <property name="column">0</property>
-          <property name="row">15</property>
+          <property name="row">16</property>
         </layout>
       </object>
     </child>
@@ -310,7 +315,7 @@ You should only select this option if your connection is unreliable or non-funct
         </child>
         <layout>
           <property name="column">1</property>
-          <property name="row">15</property>
+          <property name="row">16</property>
         </layout>
       </object>
     </child>
@@ -324,7 +329,7 @@ You should only select this option if your connection is unreliable or non-funct
         <property name="sensitive">0</property>
         <layout>
           <property name="column">0</property>
-          <property name="row">16</property>
+          <property name="row">17</property>
         </layout>
       </object>
     </child>
@@ -338,7 +343,7 @@ You should only select this option if your connection is unreliable or non-funct
         <property name="sensitive">0</property>
         <layout>
           <property name="column">0</property>
-          <property name="row">17</property>
+          <property name="row">18</property>
           <property name="column-span">2</property>
         </layout>
       </object>
