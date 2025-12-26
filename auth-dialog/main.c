@@ -715,13 +715,25 @@ static gboolean open_webview_idle(gpointer data)
 	WebKitWebsiteDataManager *dm = NULL;
 	WebKitCookieManager *cm = NULL;
 	GString *storage = NULL;
+	char *dont_use_proxy_for_auth;
+	gboolean proxy_for_auth_allowed;
 
 	// Create a browser instance
 	webView = WEBKIT_WEB_VIEW(webkit_web_view_new());
 
+	dont_use_proxy_for_auth = g_hash_table_lookup(ui_data->options,
+						      NM_OPENCONNECT_KEY_DONT_USE_PROXY_AUTH);
+	proxy_for_auth_allowed = dont_use_proxy_for_auth ? !strcmp(dont_use_proxy_for_auth, "no") : TRUE;
+
 	dm = webkit_web_view_get_website_data_manager(webView);
-	if (dm)
+	if (dm) {
 		cm = webkit_website_data_manager_get_cookie_manager(dm);
+
+		if (!proxy_for_auth_allowed) {
+			// Ensure that proxies won't be used on auth dialog
+			webkit_website_data_manager_set_network_proxy_settings(dm, WEBKIT_NETWORK_PROXY_MODE_NO_PROXY, NULL);
+		}
+	}
 	if (cm)
 		storage = g_string_new (g_get_user_data_dir());
 	if (storage)
