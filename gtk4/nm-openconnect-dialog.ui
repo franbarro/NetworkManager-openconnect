@@ -72,7 +72,7 @@
     </child>
     <child>
       <object class="GtkLabel" id="useragent_label">
-        <property name="label" translatable="1">_User Agent:</property>
+        <property name="label" translatable="1">_User Agent</property>
         <property name="use_underline">1</property>
         <property name="xalign">1</property>
         <property name="mnemonic_widget">user_agent_entry</property>

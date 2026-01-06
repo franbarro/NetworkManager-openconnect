@@ -133,8 +133,8 @@ msgid "_Gateway"
 msgstr "_Gateway"
 
 #: ../properties/nm-openconnect-dialog.ui.h:4
-msgid "_User Agent:"
-msgstr "_Benutzer-Agent:"
+msgid "_User Agent"
+msgstr "_Benutzer-Agent"
 
 #: ../properties/nm-openconnect-dialog.ui.h:5
 msgid "_Proxy"

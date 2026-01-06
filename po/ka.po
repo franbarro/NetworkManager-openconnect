@@ -123,8 +123,8 @@ msgid "_Gateway"
 msgstr "_ნაგულისხმები რაუტერი"
 
 #: ../properties/nm-openconnect-dialog.ui.h:4
-msgid "_User Agent:"
-msgstr "_მომხმარებლის აგენტი:"
+msgid "_User Agent"
+msgstr "_მომხმარებლის აგენტი"
 
 #: ../properties/nm-openconnect-dialog.ui.h:5
 msgid "_Proxy"
