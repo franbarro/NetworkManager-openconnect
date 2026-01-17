@@ -24,6 +24,8 @@
 
 #include "nm-openconnect-editor.h"
 
+#include "nma-cert-chooser.h"
+
 #include <netinet/in.h>
 #include <arpa/inet.h>
 #include <errno.h>
@@ -658,6 +660,7 @@ nm_vpn_editor_factory_openconnect (NMVpnEditorPlugin *editor_plugin,
 {
 	g_return_val_if_fail (!error || !*error, NULL);
 
+	g_type_ensure (NMA_TYPE_CERT_CHOOSER);
 	return nm_vpn_editor_new (connection, error);
 }
 #endif

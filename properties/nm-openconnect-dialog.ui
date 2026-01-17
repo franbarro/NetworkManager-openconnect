@@ -145,7 +145,7 @@
       </packing>
     </child>
     <child>
-      <object class="NmaCertChooser" id="ca_chooser">
+      <object class="NMACertChooser" id="ca_chooser">
         <property name="flags">9</property>
         <property name="title">CA</property>
         <property name="visible">True</property>
@@ -317,7 +317,7 @@
       </packing>
     </child>
     <child>
-      <object class="NmaCertChooser" id="mca_cert_chooser">
+      <object class="NMACertChooser" id="mca_cert_chooser">
         <property name="flags">8</property>
         <property name="title">Machine</property>
         <property name="visible">True</property>
@@ -330,7 +330,7 @@
       </packing>
     </child>
     <child>
-      <object class="NmaCertChooser" id="user_cert_chooser">
+      <object class="NMACertChooser" id="user_cert_chooser">
         <property name="flags">8</property>
         <property name="title">User</property>
         <property name="visible">True</property>
