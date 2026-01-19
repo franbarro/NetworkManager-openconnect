@@ -548,20 +548,14 @@ nm_openconnect_start_openconnect_binary (NMOpenconnectPlugin *plugin,
 	props_csd_enable = nm_setting_vpn_get_data_item (s_vpn, NM_OPENCONNECT_KEY_CSD_ENABLE);
 	props_csd_wrapper = nm_setting_vpn_get_data_item (s_vpn, NM_OPENCONNECT_KEY_CSD_WRAPPER);
 	if (props_csd_enable && !strcmp (props_csd_enable, "yes") && props_csd_wrapper) {
-		/* TODO: disable passing the script to openconnect.
-		 *
-		 * As we have priv->tun_name, openconnect will run as an unprivileged user NM_OPENCONNECT_USER.
-		 * However, it is still not safe to run untrusted scripts provided by the user.
-		 *
-		 * This needs a different solution, for now, just log a warning. */
-		if (FALSE && priv->tun_name) {
+		if (priv->tun_name) {
 			/* Replicate the CSD parameters used in the authentication phase, for
 			   supported protocols which may need to invoke the security trojan ("CSD")
 			   in the tunnel/connection phase. */
 			g_ptr_array_add (openconnect_argv, (gpointer) "--csd-wrapper");
 			g_ptr_array_add (openconnect_argv, (gpointer) props_csd_wrapper);
-			g_ptr_array_add (openconnect_argv, (gpointer) "--csd-user");
-			g_ptr_array_add (openconnect_argv, (gpointer) nm_sprintf_buf (csd_user_arg, "%d", gl.tun_owner));
+			// g_ptr_array_add (openconnect_argv, (gpointer) "--csd-user");
+			// g_ptr_array_add (openconnect_argv, (gpointer) nm_sprintf_buf (csd_user_arg, "%d", gl.tun_owner));
 		} else {
 			_LOGW ("openconnect won't call csd-wrapper script because it cannot drop privileges to user \"%s\"",
 			       NM_OPENCONNECT_USER);
